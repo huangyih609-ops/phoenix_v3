@@ -1,0 +1,32 @@
+# Phoenix v3 Agent配置文件
+# 运行时可通过环境变量 PHOENIX_<FIELD> 覆盖
+
+version: "3.0.0"
+name: "Phoenix v3 - 三层多智能体融合架构"
+
+# 中枢调度配置
+orchestrator_max_workers: 4
+orchestrator_task_timeout: 120
+orchestrator_max_context_tokens: 32000
+
+# 记忆校验配置
+memory_max_context_entries: 100
+memory_validation_strict: true
+memory_auto_compress_threshold: 50
+
+# 消息总线配置
+bus_max_queue_size: 1000
+bus_message_ttl_seconds: 300
+bus_enable_encryption: false
+
+# 安全模块配置
+safety_backup_enabled: true
+safety_backup_max_versions: 20
+safety_rollback_enabled: true
+safety_confirm_dangerous_ops: true
+
+# 日志配置
+log_level: "INFO"
+log_format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+log_max_file_size_mb: 10
+log_backup_count: 5
